@@ -1,0 +1,33 @@
+[project]
+name = "approval-gate"
+version = "0.1.0"
+description = "Local, service-agnostic approval gate: services ask, the user approves in a browser page"
+readme = "README.md"
+authors = [
+    { name = "Guilhem Lavaux", email = "guilhem.lavaux@iap.fr" }
+]
+requires-python = ">=3.12"
+# The client (approval_gate.client, approval_gate.protocol) is stdlib only, so gate clients do
+# not pull aiohttp. The daemon needs the `daemon` extra.
+dependencies = []
+
+[project.optional-dependencies]
+daemon = ["aiohttp>=3.9,<4"]
+
+[project.scripts]
+approval-gate = "approval_gate.cli:main"
+
+[dependency-groups]
+dev = [
+    "aiohttp>=3.9,<4",
+    "pytest>=8",
+    "pytest-aiohttp>=1.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

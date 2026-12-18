@@ -1,0 +1,1 @@
+"""Service-agnostic approval gate."""
