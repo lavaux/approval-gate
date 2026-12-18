@@ -22,7 +22,30 @@ daemon sends a desktop notification with `notify-send` and opens the page with `
 most once every 30 seconds.
 
 Each decision is logged to `~/.local/state/approval-gate/decisions.jsonl` (no preview text).
-Grants live in memory: restarting the daemon drops them, and you are asked again.
+The page's ledger shows the last 200 entries of that log: approvals, denials, timeouts, requests
+whose client went away, and revocations. Grants live in memory: restarting the daemon drops them,
+and you are asked again.
+
+In the page, `1` to `9` approve the selected request with that scope, `D` denies it, `J` and `K`
+move between requests.
+
+### Risk levels
+
+Each request is low, medium or high risk. The page colours it accordingly (teal, amber, red, with
+an icon and the word as well), and a high-risk approval needs a second press to confirm. Set the
+levels in `~/.config/approval-gate/risk.toml`; the daemon reads the file again when it changes:
+
+```toml
+default = "medium"                 # when no rule matches
+[services.demo]
+risk = "low"                       # every action of the service
+actions.export = "high"            # an action rule beats the service level
+[services."calendar.work"]         # quote a name that contains a dot
+risk = "high"
+```
+
+Without the file, or with an invalid one, everything is medium. A client can ask for a higher
+level than the file gives, never a lower one.
 
 ## Security model
 
