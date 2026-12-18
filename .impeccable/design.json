@@ -1,0 +1,733 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T11:13:44+00:00",
+  "title": "Design System: approval-gate",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "canonical": "oklch(97.4% 0.005 255)",
+        "tonalRamp": [
+          "oklch(15% 0.005 255)",
+          "oklch(25% 0.008 255)",
+          "oklch(35% 0.011 255)",
+          "oklch(45% 0.012 255)",
+          "oklch(55% 0.012 255)",
+          "oklch(70% 0.01 255)",
+          "oklch(85% 0.007 255)",
+          "oklch(95% 0.003 255)"
+        ],
+        "role": "neutral",
+        "displayName": "Mist Ground",
+        "dark": "oklch(16.5% 0.01 260)"
+      },
+      "surface": {
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0.005 0)",
+          "oklch(25% 0.008 0)",
+          "oklch(35% 0.011 0)",
+          "oklch(45% 0.012 0)",
+          "oklch(55% 0.012 0)",
+          "oklch(70% 0.01 0)",
+          "oklch(85% 0.007 0)",
+          "oklch(95% 0.003 0)"
+        ],
+        "role": "neutral",
+        "displayName": "Paper",
+        "dark": "oklch(20.5% 0.012 260)"
+      },
+      "surface-2": {
+        "canonical": "oklch(95.6% 0.007 255)",
+        "tonalRamp": [
+          "oklch(15% 0.005 255)",
+          "oklch(25% 0.008 255)",
+          "oklch(35% 0.011 255)",
+          "oklch(45% 0.012 255)",
+          "oklch(55% 0.012 255)",
+          "oklch(70% 0.01 255)",
+          "oklch(85% 0.007 255)",
+          "oklch(95% 0.003 255)"
+        ],
+        "role": "neutral",
+        "displayName": "Paper Recess",
+        "dark": "oklch(24.5% 0.013 260)"
+      },
+      "ink": {
+        "canonical": "oklch(23% 0.018 260)",
+        "tonalRamp": [
+          "oklch(15% 0.008 260)",
+          "oklch(25% 0.013 260)",
+          "oklch(35% 0.016 260)",
+          "oklch(45% 0.018 260)",
+          "oklch(55% 0.018 260)",
+          "oklch(70% 0.015 260)",
+          "oklch(85% 0.01 260)",
+          "oklch(95% 0.004 260)"
+        ],
+        "role": "primary",
+        "displayName": "Console Ink",
+        "dark": "oklch(94% 0.006 260)"
+      },
+      "muted": {
+        "canonical": "oklch(47% 0.016 260)",
+        "tonalRamp": [
+          "oklch(15% 0.007 260)",
+          "oklch(25% 0.011 260)",
+          "oklch(35% 0.014 260)",
+          "oklch(45% 0.016 260)",
+          "oklch(55% 0.016 260)",
+          "oklch(70% 0.014 260)",
+          "oklch(85% 0.009 260)",
+          "oklch(95% 0.004 260)"
+        ],
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "dark": "oklch(72% 0.013 260)"
+      },
+      "line": {
+        "canonical": "oklch(89% 0.009 260)",
+        "tonalRamp": [
+          "oklch(15% 0.005 260)",
+          "oklch(25% 0.008 260)",
+          "oklch(35% 0.011 260)",
+          "oklch(45% 0.012 260)",
+          "oklch(55% 0.012 260)",
+          "oklch(70% 0.01 260)",
+          "oklch(85% 0.007 260)",
+          "oklch(95% 0.003 260)"
+        ],
+        "role": "neutral",
+        "displayName": "Hairline",
+        "dark": "oklch(31% 0.013 260)"
+      },
+      "line-strong": {
+        "canonical": "oklch(78% 0.012 260)",
+        "tonalRamp": [
+          "oklch(15% 0.005 260)",
+          "oklch(25% 0.008 260)",
+          "oklch(35% 0.011 260)",
+          "oklch(45% 0.012 260)",
+          "oklch(55% 0.012 260)",
+          "oklch(70% 0.01 260)",
+          "oklch(85% 0.007 260)",
+          "oklch(95% 0.003 260)"
+        ],
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "dark": "oklch(42% 0.015 260)"
+      },
+      "focus": {
+        "canonical": "oklch(55% 0.17 255)",
+        "tonalRamp": [
+          "oklch(15% 0.077 255)",
+          "oklch(25% 0.119 255)",
+          "oklch(35% 0.153 255)",
+          "oklch(45% 0.17 255)",
+          "oklch(55% 0.17 255)",
+          "oklch(70% 0.145 255)",
+          "oklch(85% 0.094 255)",
+          "oklch(95% 0.043 255)"
+        ],
+        "role": "primary",
+        "displayName": "Focus Blue",
+        "dark": "oklch(72% 0.14 255)"
+      },
+      "on-ink": {
+        "canonical": "oklch(99% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0.005 0)",
+          "oklch(25% 0.008 0)",
+          "oklch(35% 0.011 0)",
+          "oklch(45% 0.012 0)",
+          "oklch(55% 0.012 0)",
+          "oklch(70% 0.01 0)",
+          "oklch(85% 0.007 0)",
+          "oklch(95% 0.003 0)"
+        ],
+        "role": "neutral",
+        "displayName": "On Ink",
+        "dark": "oklch(18% 0.01 260)"
+      },
+      "risk-low-solid": {
+        "canonical": "oklch(52% 0.15 185)",
+        "tonalRamp": [
+          "oklch(15% 0.068 185)",
+          "oklch(25% 0.105 185)",
+          "oklch(35% 0.135 185)",
+          "oklch(45% 0.15 185)",
+          "oklch(55% 0.15 185)",
+          "oklch(70% 0.128 185)",
+          "oklch(85% 0.083 185)",
+          "oklch(95% 0.037 185)"
+        ],
+        "role": "risk",
+        "displayName": "Shallows Teal solid",
+        "derivation": "oklch(var(--r-solid-l) + var(--dl) * var(--dl-dir) var(--r-solid-c) var(--h)); --h = 185 + 24*(k*2/3-1), k in 0..3; --dl in 0,6%,12%, --dl-dir -1 in light and +1 in dark",
+        "hueSteps": [
+          161.0,
+          177.0,
+          193.0,
+          209.0
+        ],
+        "dark": "oklch(70% 0.14 185)"
+      },
+      "risk-low-ink": {
+        "canonical": "oklch(44% 0.13 185)",
+        "tonalRamp": [
+          "oklch(15% 0.059 185)",
+          "oklch(25% 0.091 185)",
+          "oklch(35% 0.117 185)",
+          "oklch(45% 0.13 185)",
+          "oklch(55% 0.13 185)",
+          "oklch(70% 0.111 185)",
+          "oklch(85% 0.072 185)",
+          "oklch(95% 0.033 185)"
+        ],
+        "role": "risk",
+        "displayName": "Shallows Teal ink",
+        "derivation": "oklch(var(--r-ink-l) var(--r-ink-c) var(--h)); --h = 185 + 24*(k*2/3-1), k in 0..3",
+        "hueSteps": [
+          161.0,
+          177.0,
+          193.0,
+          209.0
+        ],
+        "dark": "oklch(82% 0.12 185)"
+      },
+      "risk-low-tint": {
+        "canonical": "oklch(96.5% 0.032 185)",
+        "tonalRamp": [
+          "oklch(15% 0.014 185)",
+          "oklch(25% 0.022 185)",
+          "oklch(35% 0.029 185)",
+          "oklch(45% 0.032 185)",
+          "oklch(55% 0.032 185)",
+          "oklch(70% 0.027 185)",
+          "oklch(85% 0.018 185)",
+          "oklch(95% 0.008 185)"
+        ],
+        "role": "risk",
+        "displayName": "Shallows Teal tint",
+        "derivation": "oklch(var(--r-tint-l) var(--r-tint-c) var(--h)); --h = 185 + 24*(k*2/3-1), k in 0..3",
+        "hueSteps": [
+          161.0,
+          177.0,
+          193.0,
+          209.0
+        ],
+        "dark": "oklch(25.5% 0.045 185)"
+      },
+      "risk-low-line": {
+        "canonical": "oklch(80% 0.085 185)",
+        "tonalRamp": [
+          "oklch(15% 0.038 185)",
+          "oklch(25% 0.059 185)",
+          "oklch(35% 0.077 185)",
+          "oklch(45% 0.085 185)",
+          "oklch(55% 0.085 185)",
+          "oklch(70% 0.072 185)",
+          "oklch(85% 0.047 185)",
+          "oklch(95% 0.021 185)"
+        ],
+        "role": "risk",
+        "displayName": "Shallows Teal line",
+        "derivation": "oklch(var(--r-line-l) var(--r-line-c) var(--h)); --h = 185 + 24*(k*2/3-1), k in 0..3",
+        "hueSteps": [
+          161.0,
+          177.0,
+          193.0,
+          209.0
+        ],
+        "dark": "oklch(44% 0.08 185)"
+      },
+      "risk-medium-solid": {
+        "canonical": "oklch(52% 0.15 76)",
+        "tonalRamp": [
+          "oklch(15% 0.068 76)",
+          "oklch(25% 0.105 76)",
+          "oklch(35% 0.135 76)",
+          "oklch(45% 0.15 76)",
+          "oklch(55% 0.15 76)",
+          "oklch(70% 0.128 76)",
+          "oklch(85% 0.083 76)",
+          "oklch(95% 0.037 76)"
+        ],
+        "role": "risk",
+        "displayName": "Signal Amber solid",
+        "derivation": "oklch(var(--r-solid-l) + var(--dl) * var(--dl-dir) var(--r-solid-c) var(--h)); --h = 76 + 16*(k*2/3-1), k in 0..3; --dl in 0,6%,12%, --dl-dir -1 in light and +1 in dark",
+        "hueSteps": [
+          60.0,
+          70.67,
+          81.33,
+          92.0
+        ],
+        "dark": "oklch(70% 0.14 76)"
+      },
+      "risk-medium-ink": {
+        "canonical": "oklch(44% 0.13 76)",
+        "tonalRamp": [
+          "oklch(15% 0.059 76)",
+          "oklch(25% 0.091 76)",
+          "oklch(35% 0.117 76)",
+          "oklch(45% 0.13 76)",
+          "oklch(55% 0.13 76)",
+          "oklch(70% 0.111 76)",
+          "oklch(85% 0.072 76)",
+          "oklch(95% 0.033 76)"
+        ],
+        "role": "risk",
+        "displayName": "Signal Amber ink",
+        "derivation": "oklch(var(--r-ink-l) var(--r-ink-c) var(--h)); --h = 76 + 16*(k*2/3-1), k in 0..3",
+        "hueSteps": [
+          60.0,
+          70.67,
+          81.33,
+          92.0
+        ],
+        "dark": "oklch(82% 0.12 76)"
+      },
+      "risk-medium-tint": {
+        "canonical": "oklch(96.5% 0.032 76)",
+        "tonalRamp": [
+          "oklch(15% 0.014 76)",
+          "oklch(25% 0.022 76)",
+          "oklch(35% 0.029 76)",
+          "oklch(45% 0.032 76)",
+          "oklch(55% 0.032 76)",
+          "oklch(70% 0.027 76)",
+          "oklch(85% 0.018 76)",
+          "oklch(95% 0.008 76)"
+        ],
+        "role": "risk",
+        "displayName": "Signal Amber tint",
+        "derivation": "oklch(var(--r-tint-l) var(--r-tint-c) var(--h)); --h = 76 + 16*(k*2/3-1), k in 0..3",
+        "hueSteps": [
+          60.0,
+          70.67,
+          81.33,
+          92.0
+        ],
+        "dark": "oklch(25.5% 0.045 76)"
+      },
+      "risk-medium-line": {
+        "canonical": "oklch(80% 0.085 76)",
+        "tonalRamp": [
+          "oklch(15% 0.038 76)",
+          "oklch(25% 0.059 76)",
+          "oklch(35% 0.077 76)",
+          "oklch(45% 0.085 76)",
+          "oklch(55% 0.085 76)",
+          "oklch(70% 0.072 76)",
+          "oklch(85% 0.047 76)",
+          "oklch(95% 0.021 76)"
+        ],
+        "role": "risk",
+        "displayName": "Signal Amber line",
+        "derivation": "oklch(var(--r-line-l) var(--r-line-c) var(--h)); --h = 76 + 16*(k*2/3-1), k in 0..3",
+        "hueSteps": [
+          60.0,
+          70.67,
+          81.33,
+          92.0
+        ],
+        "dark": "oklch(44% 0.08 76)"
+      },
+      "risk-high-solid": {
+        "canonical": "oklch(52% 0.15 18)",
+        "tonalRamp": [
+          "oklch(15% 0.068 18)",
+          "oklch(25% 0.105 18)",
+          "oklch(35% 0.135 18)",
+          "oklch(45% 0.15 18)",
+          "oklch(55% 0.15 18)",
+          "oklch(70% 0.128 18)",
+          "oklch(85% 0.083 18)",
+          "oklch(95% 0.037 18)"
+        ],
+        "role": "risk",
+        "displayName": "Ember Red solid",
+        "derivation": "oklch(var(--r-solid-l) + var(--dl) * var(--dl-dir) var(--r-solid-c) var(--h)); --h = 18 + 12*(k*2/3-1), k in 0..3; --dl in 0,6%,12%, --dl-dir -1 in light and +1 in dark",
+        "hueSteps": [
+          6.0,
+          14.0,
+          22.0,
+          30.0
+        ],
+        "dark": "oklch(70% 0.14 18)"
+      },
+      "risk-high-ink": {
+        "canonical": "oklch(44% 0.13 18)",
+        "tonalRamp": [
+          "oklch(15% 0.059 18)",
+          "oklch(25% 0.091 18)",
+          "oklch(35% 0.117 18)",
+          "oklch(45% 0.13 18)",
+          "oklch(55% 0.13 18)",
+          "oklch(70% 0.111 18)",
+          "oklch(85% 0.072 18)",
+          "oklch(95% 0.033 18)"
+        ],
+        "role": "risk",
+        "displayName": "Ember Red ink",
+        "derivation": "oklch(var(--r-ink-l) var(--r-ink-c) var(--h)); --h = 18 + 12*(k*2/3-1), k in 0..3",
+        "hueSteps": [
+          6.0,
+          14.0,
+          22.0,
+          30.0
+        ],
+        "dark": "oklch(82% 0.12 18)"
+      },
+      "risk-high-tint": {
+        "canonical": "oklch(96.5% 0.032 18)",
+        "tonalRamp": [
+          "oklch(15% 0.014 18)",
+          "oklch(25% 0.022 18)",
+          "oklch(35% 0.029 18)",
+          "oklch(45% 0.032 18)",
+          "oklch(55% 0.032 18)",
+          "oklch(70% 0.027 18)",
+          "oklch(85% 0.018 18)",
+          "oklch(95% 0.008 18)"
+        ],
+        "role": "risk",
+        "displayName": "Ember Red tint",
+        "derivation": "oklch(var(--r-tint-l) var(--r-tint-c) var(--h)); --h = 18 + 12*(k*2/3-1), k in 0..3",
+        "hueSteps": [
+          6.0,
+          14.0,
+          22.0,
+          30.0
+        ],
+        "dark": "oklch(25.5% 0.045 18)"
+      },
+      "risk-high-line": {
+        "canonical": "oklch(80% 0.085 18)",
+        "tonalRamp": [
+          "oklch(15% 0.038 18)",
+          "oklch(25% 0.059 18)",
+          "oklch(35% 0.077 18)",
+          "oklch(45% 0.085 18)",
+          "oklch(55% 0.085 18)",
+          "oklch(70% 0.072 18)",
+          "oklch(85% 0.047 18)",
+          "oklch(95% 0.021 18)"
+        ],
+        "role": "risk",
+        "displayName": "Ember Red line",
+        "derivation": "oklch(var(--r-line-l) var(--r-line-c) var(--h)); --h = 18 + 12*(k*2/3-1), k in 0..3",
+        "hueSteps": [
+          6.0,
+          14.0,
+          22.0,
+          30.0
+        ],
+        "dark": "oklch(44% 0.08 18)"
+      },
+      "status-connected": {
+        "canonical": "oklch(62% 0.14 160)",
+        "tonalRamp": [
+          "oklch(15% 0.063 160)",
+          "oklch(25% 0.098 160)",
+          "oklch(35% 0.126 160)",
+          "oklch(45% 0.14 160)",
+          "oklch(55% 0.14 160)",
+          "oklch(70% 0.119 160)",
+          "oklch(85% 0.077 160)",
+          "oklch(95% 0.035 160)"
+        ],
+        "role": "status",
+        "displayName": "Status Green"
+      },
+      "status-lost": {
+        "canonical": "oklch(62% 0.17 30)",
+        "tonalRamp": [
+          "oklch(15% 0.077 30)",
+          "oklch(25% 0.119 30)",
+          "oklch(35% 0.153 30)",
+          "oklch(45% 0.17 30)",
+          "oklch(55% 0.17 30)",
+          "oklch(70% 0.145 30)",
+          "oklch(85% 0.094 30)",
+          "oklch(95% 0.043 30)"
+        ],
+        "role": "status",
+        "displayName": "Status Red"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads with leading icon."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Header brand."
+      },
+      "reason": {
+        "displayName": "Reason",
+        "purpose": "Agent's stated reason; first read on a card."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text, 15px/1.5, tabular numerals."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Status, countdown, filters, select."
+      },
+      "label-strong": {
+        "displayName": "Label Strong",
+        "purpose": "Risk badge."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Ledger column heads and tags."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Preview body, keys, resources."
+      },
+      "kbd": {
+        "displayName": "Kbd",
+        "purpose": "Key hints."
+      }
+    },
+    "riskTone": {
+      "lightness": {
+        "light": {
+          "ink": "44%",
+          "tint": "96.5%",
+          "line": "80%",
+          "solid": "52%"
+        },
+        "dark": {
+          "ink": "82%",
+          "tint": "25.5%",
+          "line": "44%",
+          "solid": "70%"
+        }
+      },
+      "chroma": {
+        "light": {
+          "ink": 0.13,
+          "tint": 0.032,
+          "line": 0.085,
+          "solid": 0.15
+        },
+        "dark": {
+          "ink": 0.12,
+          "tint": 0.045,
+          "line": 0.08,
+          "solid": 0.14
+        }
+      },
+      "bands": {
+        "low": {
+          "hue": 185,
+          "spread": 24,
+          "icon": "i-low (shield with check)"
+        },
+        "medium": {
+          "hue": 76,
+          "spread": 16,
+          "icon": "i-medium (triangle)"
+        },
+        "high": {
+          "hue": 18,
+          "spread": 12,
+          "icon": "i-high (filled octagon)"
+        }
+      },
+      "serviceSteps": "FNV-1a hash of the service name: hue = centre + spread*((x%4)*2/3-1); --dl = [0,6,12][(x>>>2)%3] % on solid only, times --dl-dir (-1 light, +1 dark)",
+      "faviconFill": {
+        "low": "#14a3a3",
+        "medium": "#d99a1e",
+        "high": "#d6453a",
+        "idle": "#8a8f98 at 35% opacity"
+      }
+    },
+    "iconography": {
+      "sprite": "inline <symbol> set in index.html",
+      "grid": "24px",
+      "stroke": 1.8,
+      "caps": "round",
+      "joins": "round",
+      "size": "1.15em"
+    },
+    "shadows": [
+      {
+        "name": "card-lift",
+        "value": "0 1px 2px oklch(0% 0 0 / .05), 0 4px 14px -6px oklch(0% 0 0 / .08)",
+        "purpose": "Pending request cards only."
+      }
+    ],
+    "focus": [
+      {
+        "name": "focus-ring",
+        "value": "2px solid var(--focus), offset 2px",
+        "purpose": "All :focus-visible."
+      },
+      {
+        "name": "selected-card",
+        "value": "2px solid var(--focus), offset 3px",
+        "purpose": "Keyboard-selected pending card."
+      },
+      {
+        "name": "armed",
+        "value": "2px solid var(--ink), offset 3px",
+        "purpose": "High-risk approve after first press; 4 s timeout."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-transition",
+        "value": "background-color .15s, border-color .15s, color .15s",
+        "purpose": "Buttons."
+      },
+      {
+        "name": "arrive",
+        "value": ".28s cubic-bezier(.16, 1, .3, 1), from opacity 0, translateY(-6px) scale(.99)",
+        "purpose": "New pending card; only under prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px)",
+        "purpose": "Button :active."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "max-width: 44rem"
+      }
+    ],
+    "header": {
+      "background": "color-mix(in oklch, var(--bg) 92%, transparent)",
+      "backdropFilter": "blur(8px)"
+    }
+  },
+  "components": [
+    {
+      "name": "Once Button",
+      "kind": "button",
+      "refersTo": "button-once",
+      "description": "Approve this request only; solid ink, the safest and most prominent choice.",
+      "html": "<button class=\"ds-btn ds-btn-once\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"currentColor\"/></svg><span>Allow once</span><kbd class=\"ds-kbd\">1</kbd></button>",
+      "css": ".ds-btn { display: inline-flex; gap: .45rem; align-items: center; font: 15px/1.5 system-ui, -apple-system, \"Segoe UI\", Cantarell, Ubuntu, \"Noto Sans\", sans-serif; border-radius: 8px; padding: .45rem .8rem; min-height: 2.3rem; border: 1px solid oklch(78% 0.012 260); background: oklch(100% 0 0); color: oklch(23% 0.018 260); cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; } .ds-btn:hover { background: oklch(95.6% 0.007 255); } .ds-btn:focus-visible { outline: 2px solid oklch(55% 0.17 255); outline-offset: 2px; } .ds-btn:active { transform: translateY(1px); } .ds-btn-once { background: oklch(23% 0.018 260); border-color: oklch(23% 0.018 260); color: oklch(99% 0 0); } .ds-btn-once:hover { background: color-mix(in oklch, oklch(23% 0.018 260) 86%, oklch(97.4% 0.005 255)); } .ds-btn-once .ds-kbd { color: inherit; border-color: color-mix(in oklch, oklch(99% 0 0) 45%, transparent); } .ds-kbd { font: 600 .72rem/1 ui-monospace, \"SFMono-Regular\", \"DejaVu Sans Mono\", Menlo, monospace; padding: .18rem .35rem; border-radius: 4px; border: 1px solid oklch(78% 0.012 260); border-bottom-width: 2px; color: oklch(47% 0.016 260); margin-left: .15rem; }"
+    },
+    {
+      "name": "Lasting Button",
+      "kind": "button",
+      "refersTo": "button-lasting",
+      "description": "Approve and store a time-limited grant; outlined, with a TTL tag.",
+      "html": "<button class=\"ds-btn\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"13.5\" r=\"7.5\"/><path d=\"M12 9.5v4l2.5 1.5M9.5 2.5h5M19 6l1.5-1.5\"/></svg><span>Allow this thread</span><span class=\"ds-tag\">1 h</span><kbd class=\"ds-kbd\">2</kbd></button>",
+      "css": ".ds-btn { display: inline-flex; gap: .45rem; align-items: center; font: 15px/1.5 system-ui, -apple-system, \"Segoe UI\", Cantarell, Ubuntu, \"Noto Sans\", sans-serif; border-radius: 8px; padding: .45rem .8rem; min-height: 2.3rem; border: 1px solid oklch(78% 0.012 260); background: oklch(100% 0 0); color: oklch(23% 0.018 260); cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; } .ds-btn:hover { background: oklch(95.6% 0.007 255); } .ds-btn:focus-visible { outline: 2px solid oklch(55% 0.17 255); outline-offset: 2px; } .ds-btn:active { transform: translateY(1px); } .ds-tag { display: inline-flex; font-size: .78rem; color: oklch(47% 0.016 260); border: 1px solid oklch(89% 0.009 260); border-radius: 999px; padding: .05rem .5rem; } .ds-kbd { font: 600 .72rem/1 ui-monospace, \"SFMono-Regular\", \"DejaVu Sans Mono\", Menlo, monospace; padding: .18rem .35rem; border-radius: 4px; border: 1px solid oklch(78% 0.012 260); border-bottom-width: 2px; color: oklch(47% 0.016 260); margin-left: .15rem; }"
+    },
+    {
+      "name": "Deny Button",
+      "kind": "button",
+      "refersTo": "button-deny",
+      "description": "Neutral outline with an X; never a risk hue.",
+      "html": "<button class=\"ds-btn\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/></svg><span>Deny</span><kbd class=\"ds-kbd\">D</kbd></button>",
+      "css": ".ds-btn { display: inline-flex; gap: .45rem; align-items: center; font: 15px/1.5 system-ui, -apple-system, \"Segoe UI\", Cantarell, Ubuntu, \"Noto Sans\", sans-serif; border-radius: 8px; padding: .45rem .8rem; min-height: 2.3rem; border: 1px solid oklch(78% 0.012 260); background: oklch(100% 0 0); color: oklch(23% 0.018 260); cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; } .ds-btn:hover { background: oklch(95.6% 0.007 255); } .ds-btn:focus-visible { outline: 2px solid oklch(55% 0.17 255); outline-offset: 2px; } .ds-btn:active { transform: translateY(1px); } .ds-kbd { font: 600 .72rem/1 ui-monospace, \"SFMono-Regular\", \"DejaVu Sans Mono\", Menlo, monospace; padding: .18rem .35rem; border-radius: 4px; border: 1px solid oklch(78% 0.012 260); border-bottom-width: 2px; color: oklch(47% 0.016 260); margin-left: .15rem; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary actions: Revoke, Show more, Enable notifications.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M6 6l12 12\"/></svg>Revoke</button>",
+      "css": ".ds-btn { display: inline-flex; gap: .45rem; align-items: center; font: 15px/1.5 system-ui, -apple-system, \"Segoe UI\", Cantarell, Ubuntu, \"Noto Sans\", sans-serif; border-radius: 8px; padding: .45rem .8rem; min-height: 2.3rem; border: 1px solid oklch(78% 0.012 260); background: oklch(100% 0 0); color: oklch(23% 0.018 260); cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; } .ds-btn:hover { background: oklch(95.6% 0.007 255); } .ds-btn:focus-visible { outline: 2px solid oklch(55% 0.17 255); outline-offset: 2px; } .ds-btn:active { transform: translateY(1px); } .ds-btn-quiet { border-color: transparent; background: transparent; color: oklch(47% 0.016 260); } .ds-btn-quiet:hover { background: oklch(95.6% 0.007 255); color: oklch(23% 0.018 260); }"
+    },
+    {
+      "name": "Service Chip",
+      "kind": "chip",
+      "refersTo": "service-chip",
+      "description": "Monogram on the service's solid tone inside its risk band; always beside the printed name.",
+      "html": "<span class=\"ds-chip\" style=\"--h:70.67\">M</span><span class=\"ds-chip\" style=\"--h:177\">D</span><span class=\"ds-chip\" style=\"--h:14\">S</span>",
+      "css": ".ds-chip { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 7px; margin-right: .4rem; background: oklch(52% 0.15 var(--h, 76)); color: oklch(99% 0 0); font: 700 .92rem system-ui, -apple-system, \"Segoe UI\", Cantarell, Ubuntu, \"Noto Sans\", sans-serif; text-transform: uppercase; }"
+    },
+    {
+      "name": "Risk Badge",
+      "kind": "chip",
+      "refersTo": "risk-badge",
+      "description": "Icon plus word in the band's ink; shape and word carry risk without hue.",
+      "html": "<span class=\"ds-risk\" style=\"--h:76\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9.5v4.5M12 17.2v.1\"/></svg>Medium risk</span> <span class=\"ds-risk\" style=\"--h:18\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8.4 2.8h7.2l5.6 5.6v7.2l-5.6 5.6H8.4l-5.6-5.6V8.4z\" fill=\"currentColor\" fill-opacity=\".2\"/><path d=\"M12 7.5v5.5M12 16.2v.1\" stroke-width=\"2.2\"/></svg>High risk</span>",
+      "css": ".ds-risk { display: inline-flex; gap: .35rem; align-items: center; margin-right: 1rem; font: 650 .82rem system-ui, -apple-system, \"Segoe UI\", Cantarell, Ubuntu, \"Noto Sans\", sans-serif; color: oklch(44% 0.13 var(--h, 76)); }"
+    },
+    {
+      "name": "Request Card",
+      "kind": "card",
+      "refersTo": "request-card",
+      "description": "The signature component: tinted header band, chip, risk badge, countdown, reason, preview, actions.",
+      "html": "<article class=\"ds-req\" style=\"--h:76\"><header class=\"ds-req-head\"><span class=\"ds-chip\">M</span><span class=\"ds-who\"><b>mail</b> <span class=\"ds-act\">read body</span></span><span class=\"ds-risk\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9.5v4.5M12 17.2v.1\"/></svg>Medium risk</span><span class=\"ds-left\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></svg>1 min 42 s</span></header><div class=\"ds-req-body\"><p class=\"ds-reason\">Summarise the invoice thread you asked about.</p><div class=\"ds-preview\"><pre>From: billing@example.org\nSubject: Invoice 2026-114</pre></div><div class=\"ds-actions\"><button class=\"ds-btn ds-btn-once\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"currentColor\"/></svg><span>Allow once</span><kbd class=\"ds-kbd\">1</kbd></button><button class=\"ds-btn ds-deny\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/></svg><span>Deny</span><kbd class=\"ds-kbd\">D</kbd></button></div></div></article>",
+      "css": ".ds-btn { display: inline-flex; gap: .45rem; align-items: center; font: 15px/1.5 system-ui, -apple-system, \"Segoe UI\", Cantarell, Ubuntu, \"Noto Sans\", sans-serif; border-radius: 8px; padding: .45rem .8rem; min-height: 2.3rem; border: 1px solid oklch(78% 0.012 260); background: oklch(100% 0 0); color: oklch(23% 0.018 260); cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; } .ds-btn:hover { background: oklch(95.6% 0.007 255); } .ds-btn:focus-visible { outline: 2px solid oklch(55% 0.17 255); outline-offset: 2px; } .ds-btn:active { transform: translateY(1px); } .ds-kbd { font: 600 .72rem/1 ui-monospace, \"SFMono-Regular\", \"DejaVu Sans Mono\", Menlo, monospace; padding: .18rem .35rem; border-radius: 4px; border: 1px solid oklch(78% 0.012 260); border-bottom-width: 2px; color: oklch(47% 0.016 260); margin-left: .15rem; }.ds-req { font: 15px/1.5 system-ui, -apple-system, \"Segoe UI\", Cantarell, Ubuntu, \"Noto Sans\", sans-serif; color: oklch(23% 0.018 260); background: oklch(100% 0 0); border: 1px solid oklch(80% 0.085 var(--h)); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px oklch(0% 0 0 / .05), 0 4px 14px -6px oklch(0% 0 0 / .08); font-variant-numeric: tabular-nums; } .ds-req-head { display: flex; gap: .75rem; align-items: center; padding: .65rem 1rem; background: oklch(96.5% 0.032 var(--h)); border-bottom: 1px solid oklch(80% 0.085 var(--h)); } .ds-chip { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 7px; background: oklch(52% 0.15 var(--h)); color: oklch(99% 0 0); font-weight: 700; font-size: .92rem; text-transform: uppercase; } .ds-who { flex: 1; } .ds-who b { font-weight: 650; } .ds-act, .ds-left { color: oklch(47% 0.016 260); } .ds-risk, .ds-left { display: inline-flex; gap: .35rem; align-items: center; font-size: .82rem; white-space: nowrap; } .ds-risk { font-weight: 650; color: oklch(44% 0.13 var(--h)); } .ds-req-body { padding: .9rem 1rem 1rem; } .ds-reason { font-size: 1.02rem; font-weight: 600; margin: 0 0 .8rem; } .ds-preview { border: 1px solid oklch(89% 0.009 260); border-radius: 8px; background: oklch(95.6% 0.007 255); margin: 0 0 .9rem; } .ds-preview pre { margin: 0; padding: .55rem .8rem .7rem; font: .84rem/1.5 ui-monospace, \"SFMono-Regular\", \"DejaVu Sans Mono\", Menlo, monospace; white-space: pre-wrap; } .ds-actions { display: flex; gap: .5rem; } .ds-deny { margin-left: auto; } .ds-btn-once { background: oklch(23% 0.018 260); border-color: oklch(23% 0.018 260); color: oklch(99% 0 0); } .ds-btn-once .ds-kbd { color: inherit; border-color: color-mix(in oklch, oklch(99% 0 0) 45%, transparent); }"
+    },
+    {
+      "name": "Ledger Outcome",
+      "kind": "custom",
+      "refersTo": "ledger-head",
+      "description": "Outcome as icon plus word with no hue; lapsed outcomes drop to muted.",
+      "html": "<span class=\"ds-out\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12.5 4.5 4.5L19 7.5\"/></svg>Approved</span><span class=\"ds-out\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/></svg>Denied</span><span class=\"ds-out ds-lapsed\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></svg>Timed out</span>",
+      "css": ".ds-out { display: inline-flex; gap: .35rem; align-items: center; margin-right: 1rem; font: 600 .88rem system-ui, -apple-system, \"Segoe UI\", Cantarell, Ubuntu, \"Noto Sans\", sans-serif; color: oklch(23% 0.018 260); } .ds-lapsed { color: oklch(47% 0.016 260); font-weight: 500; }"
+    },
+    {
+      "name": "Segmented Filter",
+      "kind": "nav",
+      "refersTo": "segmented-on",
+      "description": "Ledger outcome filter; pressed segment is solid ink.",
+      "html": "<div class=\"ds-seg\"><button aria-pressed=\"true\">All</button><button aria-pressed=\"false\">Approved</button><button aria-pressed=\"false\">Denied</button></div>",
+      "css": ".ds-seg { display: inline-flex; border: 1px solid oklch(78% 0.012 260); border-radius: 8px; overflow: hidden; } .ds-seg button { border: 0; background: transparent; padding: .3rem .65rem; cursor: pointer; font: .85rem system-ui, -apple-system, \"Segoe UI\", Cantarell, Ubuntu, \"Noto Sans\", sans-serif; color: oklch(47% 0.016 260); } .ds-seg button + button { border-left: 1px solid oklch(89% 0.009 260); } .ds-seg button[aria-pressed=\"true\"] { background: oklch(23% 0.018 260); color: oklch(99% 0 0); } .ds-seg button:focus-visible { outline: 2px solid oklch(55% 0.17 255); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Console",
+    "overview": "A single pinned tab that sits beside a terminal all day and says nothing until an agent asks for something. Everything at rest is cool, low-chroma neutral: near-white panels on a faintly blue-grey ground, hairline borders, one system sans. The only saturated colour on the page belongs to a request, and how much colour it gets scales with its risk: a teal shield is a tint and a thin border, a red octagon is a tinted band, a 2px solid border and a two-press approval.\n\nColour is a hint, never the message. Every risk is also a shape (shield, triangle, filled octagon) and a word, every service also prints its name next to its chip, and every ledger outcome is an icon and a word with no hue at all. The decision controls stay out of the risk palette entirely, so a red card never makes its Approve button look like a warning, and a teal card never makes it look like a go-ahead.\n\nThe page refuses the generic admin look: no blue-filled cards, no brand-coloured primary buttons, no dashboard tiles. It is dense, tabular-numbered and keyboard-first, closer to a terminal's calm than to a SaaS panel.",
+    "keyCharacteristics": [
+      "Cool OKLCH neutrals (hue 255 to 260, chroma 0.005 to 0.018) with light and dark schemes that swap token values only.",
+      "Three risk bands (teal 185, amber 76, red 18); each service takes one of four hue steps and one of three lightness steps inside its band.",
+      "Risk carried three ways: hue, icon shape, word.",
+      "Decisions in ink, not risk colour: solid ink for once, outline plus TTL tag for lasting grants, neutral outline with an X for deny.",
+      "One inline SVG sprite on a 24px grid, 1.8 stroke, round caps and joins."
+    ],
+    "rules": [
+      {
+        "name": "The Earned Colour Rule",
+        "body": "Saturated colour appears only on something that carries a risk level: a pending card, a grant row, a ledger service cell, the favicon dot. Chrome, headings and controls stay neutral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never Hue Alone Rule",
+        "body": "Risk is hue plus icon plus word; outcome is icon plus word; service colour sits next to the printed name. Remove all colour and every state must still read.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Decides Rule",
+        "body": "Approve and deny never take a risk hue. Once is solid ink, lasting is an outline with a TTL tag, deny is a neutral outline with an X.",
+        "section": "colors"
+      },
+      {
+        "name": "The Only Lifted Thing Rule",
+        "body": "Grants, ledger, notices and the idle state sit flat on hairline borders; nothing but a pending request casts a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** derive every risk colour from `--h` and the shared `--r-*-l` and `--r-*-c` tokens through the `.tone` class; never write a literal risk oklch on a component.",
+      "**Do** pair every risk hue with its icon (shield, triangle, filled octagon) and its word.",
+      "**Do** keep approve and deny in ink: solid ink for once, outline plus TTL tag for lasting, neutral outline with an X for deny.",
+      "**Do** print a lasting scope's grant key and duration on the card, in mono.",
+      "**Do** give every decision a key hint (1 to 9, D) and keep J/K and Esc working.",
+      "**Do** use mono only for keys, resources, preview text and kbd hints.",
+      "**Do** keep the card lift shadow for pending request cards alone."
+    ],
+    "donts": [
+      "**Don't** colour an outcome, a button, a heading or the header with a risk hue.",
+      "**Don't** show any state by hue alone, including the connection dot (it always sits next to its word).",
+      "**Don't** add web fonts, a CDN, raster icons or icon fonts; new icons join the inline sprite on the 24px, 1.8-stroke grid.",
+      "**Don't** use blue-filled cards or a brand-coloured primary button; Focus Blue is for focus and selection only.",
+      "**Don't** add a second shadow or lift grants, ledger or notices off the page."
+    ]
+  }
+}
