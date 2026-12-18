@@ -14,6 +14,7 @@ The wire protocol is in [PROTOCOL.md](PROTOCOL.md).
 approval-gate serve          # run in the foreground (the systemd user unit does this)
 approval-gate open           # open the approval page with its access token
 approval-gate status         # check that the daemon answers
+approval-gate request KIND MESSAGE   # ask for approval from a script, print the reply as JSON
 ```
 
 Open the page once with `approval-gate open` and allow notifications when it asks. If a request
@@ -28,6 +29,28 @@ and you are asked again.
 
 In the page, `1` to `9` approve the selected request with that scope, `D` denies it, `J` and `K`
 move between requests.
+
+### Asking from a script
+
+`approval-gate request` submits a request and waits for your decision. KIND is the request's
+action (`[a-z0-9][a-z0-9._-]*`, for example `deploy`), MESSAGE is the reason shown to you. The
+service is `cli` unless `--service` says otherwise, so `risk.toml` can rate it.
+
+```bash
+approval-gate request deploy "Push release 1.2 to production" --risk high \
+    --preview-file changes.txt --timeout 300
+```
+
+It prints one JSON line on stdout, the gate's reply, for example
+`{"v": 1, "decision": "approved", "via": "prompt", "scope": "once", "grant": null, "viewers": 1}`,
+or `{"error": {"code": "gate_unavailable", "message": "..."}}`. The exit code is 0 approved,
+1 denied, 3 timed out, 2 error. Other options: `--resource`, `--title`, `--preview TEXT` or
+`--preview-file PATH` (`-` for stdin, truncated to 64 KiB), and `--key KEY --grant-for SECONDS`
+to offer a timed grant: later calls with the same `--key` are approved without asking until it
+expires.
+
+The command needs no token: it can only ask, and approving still takes the page. An agent can
+therefore be allowed `approval-gate request` while `open`, `serve` and the token file stay denied.
 
 ### Risk levels
 
