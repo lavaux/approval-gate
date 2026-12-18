@@ -8,11 +8,6 @@ import time
 from pathlib import Path
 
 
-def state_dir() -> Path:
-    base = os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state")
-    return Path(base) / "approval-gate"
-
-
 class Audit:
     def __init__(self, path: Path | None):
         self.path = path

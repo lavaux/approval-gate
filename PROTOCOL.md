@@ -33,9 +33,11 @@ user (visible, or with notification permission granted).
 {"op": "submit", "timeout_s": 120, "request": { ... }}
 ```
 
-The connection stays open until the decision. The reply is one line, then the gate closes the
-connection. If the client closes the connection first, the gate drops the request from the page
-and creates no grant.
+The connection stays open until the decision. The reply is one line. If the reply carries a
+new grant (`"via": "prompt"` and a non-null `grant`), the client must answer `{"op": "ack"}` on
+the same connection within 5 seconds; the gate stores the grant only then. In every other case
+the gate closes the connection after the reply. If the client closes the connection before the
+decision, the gate drops the request from the page and creates no grant.
 
 `timeout_s` is optional (default 120, range 1 to 3600). The gate enforces it: when it expires the
 request leaves the page and the reply is `timed_out`. Clients should wait a few seconds longer
