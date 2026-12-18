@@ -1,0 +1,19 @@
+[Unit]
+Description=approval-gate: approve agent access requests in the browser
+Documentation=file://@DOCDIR@/PROTOCOL.md
+# notify-send and xdg-open need the graphical session environment
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=@BINDIR@/approval-gate serve
+Restart=on-failure
+RestartSec=2
+# No sandboxing options here: xdg-open may start the browser as a child of this service, and
+# the browser must not inherit a restricted mount namespace. KillMode=process lets a browser
+# started that way survive a restart of the gate.
+KillMode=process
+
+[Install]
+WantedBy=graphical-session.target
