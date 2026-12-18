@@ -1,1 +1,60 @@
-<!doctype html><title>approval-gate</title><script src="/app.js"></script>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>approval-gate</title>
+<style>
+  :root { color-scheme: light dark; --accent: #1a66d9; --deny: #b3261e; --muted: #6b7280;
+          --card: #ffffff; --bg: #f3f4f6; --border: #d1d5db; }
+  @media (prefers-color-scheme: dark) {
+    :root { --card: #1f2329; --bg: #121417; --border: #374151; --muted: #9ca3af; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; background: var(--bg); }
+  header { display: flex; gap: 1rem; align-items: center; padding: .75rem 1.25rem;
+           border-bottom: 1px solid var(--border); background: var(--card); }
+  header h1 { font-size: 1.05rem; margin: 0; flex: 1; }
+  #status { color: var(--muted); font-size: .85rem; }
+  main { max-width: 60rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+  h2 { font-size: .95rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+          padding: 1rem 1.1rem; margin-bottom: 1rem; }
+  .meta { display: grid; grid-template-columns: max-content 1fr; gap: .15rem .8rem; margin: 0 0 .8rem; }
+  .meta dt { color: var(--muted); }
+  .meta dd { margin: 0; overflow-wrap: anywhere; }
+  .reason { font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .preview-title { font-weight: 600; margin: .6rem 0 .3rem; overflow-wrap: anywhere; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28rem; overflow: auto;
+        background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+        padding: .7rem; margin: 0 0 .8rem; font-size: .85rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  button { font: inherit; border-radius: 6px; padding: .4rem .85rem; cursor: pointer;
+           border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+  button.secondary { background: transparent; color: var(--accent); }
+  button.deny { border-color: var(--deny); background: transparent; color: var(--deny); }
+  button:disabled { opacity: .5; cursor: default; }
+  .countdown { color: var(--muted); font-size: .85rem; margin-left: auto; }
+  .empty { color: var(--muted); }
+  .grant { display: flex; gap: 1rem; align-items: center; }
+  .grant code { flex: 1; overflow-wrap: anywhere; }
+  #notice { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Approval requests</h1>
+  <button id="enable-notify" class="secondary" hidden>Enable notifications</button>
+  <span id="status">connecting…</span>
+</header>
+<main>
+  <div id="notice" class="card"></div>
+  <h2>Pending</h2>
+  <div id="pending"><p class="empty">Nothing waiting.</p></div>
+  <h2>Active grants</h2>
+  <div id="grants"><p class="empty">None.</p></div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

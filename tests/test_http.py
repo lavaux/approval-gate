@@ -182,3 +182,18 @@ async def test_event_stream_and_viewer_capability(env):
     gate.store.decide(pid, False)
     await task
     r.close()
+
+
+def test_page_script_never_uses_html_sinks():
+    from importlib import resources
+    js = resources.files("approval_gate").joinpath("web/app.js").read_text()
+    code = "\n".join(l for l in js.splitlines() if not l.lstrip().startswith("//"))
+    for sink in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval("):
+        assert sink not in code, sink
+
+
+async def test_script_is_served(env):
+    gate, client = env
+    r = await client.get("/app.js", headers=hdrs(gate))
+    assert r.status == 200
+    assert "X-Gate-Token" in await r.text()
