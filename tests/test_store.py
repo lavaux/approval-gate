@@ -148,3 +148,75 @@ async def test_subscribers_are_told_of_changes(store):
     await task
     await asyncio.wait_for(q.get(), 1)
     assert store.snapshot()["pending"] == []
+
+
+async def test_ledger_holds_every_outcome_without_preview(store, clock):
+    store.risk = lambda req: "high"
+    for decision in ("deny", "timeout", "approve"):  # approve last: its grant matches the rest
+        task = asyncio.create_task(store.submit(parse_request(demo_request()), 5))
+        (p,) = await _wait_pending(store)
+        assert p.to_json()["risk"] == "high"
+        if decision == "approve":
+            store.decide(p.id, True, "group-10m")
+            (await task).commit()
+        elif decision == "deny":
+            store.decide(p.id, False)
+            await task
+        else:
+            task.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await task
+    out = await store.submit(parse_request(demo_request()), 5)  # matches the stored grant
+    assert out.reply.via == "grant"
+    assert store.revoke("demo", "demo:group:7")
+
+    entries = store.ledger()
+    assert [(e["event"], e.get("decision"), e.get("via")) for e in entries] == [
+        ("revoke", None, None),
+        ("decision", "approved", "grant"),
+        ("decision", "approved", "prompt"),
+        ("decision", "cancelled", None),
+        ("decision", "denied", "prompt"),
+    ]
+    assert entries[2]["grant_stored"] is True and entries[2]["risk"] == "high"
+    assert entries[0]["risk"] == "high"
+    assert "SENTINEL-PREVIEW" not in json.dumps(entries)
+    assert store.ledger(2) == entries[:2]
+
+
+async def test_ledger_marks_a_grant_that_was_never_stored(store):
+    task = asyncio.create_task(store.submit(parse_request(demo_request()), 5))
+    (p,) = await _wait_pending(store)
+    store.decide(p.id, True, "group-10m")
+    await task  # no commit: the client never acknowledged
+    (e,) = store.ledger()
+    assert e["grant_key"] == "demo:group:7" and "grant_stored" not in e
+
+
+async def test_ledger_is_reloaded_from_the_audit_log(store, audit_path, clock):
+    from approval_gate.audit import Audit
+    from approval_gate.store import Store
+
+    task = asyncio.create_task(store.submit(parse_request(demo_request()), 5))
+    (p,) = await _wait_pending(store)
+    store.decide(p.id, True, "group-10m")
+    (await task).commit()
+    with open(audit_path, "a") as f:
+        f.write("not json\n[1, 2]\n")  # a damaged log must not stop the daemon
+    again = Store(audit=Audit(audit_path), clock=clock, ledger_size=10)
+    assert again.ledger() == store.ledger()
+    assert again.ledger()[0]["grant_stored"] is True
+
+
+async def test_ledger_keeps_only_the_newest_entries(clock, audit_path):
+    from approval_gate.audit import Audit
+    from approval_gate.store import Store
+
+    s = Store(audit=Audit(audit_path), clock=clock, ledger_size=3)
+    for i in range(5):
+        task = asyncio.create_task(s.submit(parse_request(demo_request(resource=f"item:{i}")), 5))
+        (p,) = await _wait_pending(s)
+        s.decide(p.id, False)
+        await task
+    assert [e["resource"] for e in s.ledger()] == ["item:4", "item:3", "item:2"]
+    assert len(audit_path.read_text().splitlines()) == 5

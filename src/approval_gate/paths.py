@@ -23,5 +23,10 @@ def state_dir() -> Path:
     return Path(base) / "approval-gate"
 
 
+def config_dir() -> Path:
+    base = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
+    return Path(base) / "approval-gate"
+
+
 def port() -> int:
     return int(os.environ.get("APPROVAL_GATE_PORT") or DEFAULT_PORT)

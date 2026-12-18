@@ -23,6 +23,7 @@ DEFAULT_TIMEOUT = 120
 MAX_TIMEOUT = 3600
 
 DECISIONS = ("approved", "denied", "timed_out")
+RISK_LEVELS = ("low", "medium", "high")
 
 
 class ProtocolError(ValueError):
@@ -57,6 +58,7 @@ class Request:
     preview_text: str
     match_keys: tuple[str, ...]
     scopes: tuple[Scope, ...]
+    risk: str | None = None  # the client's hint; the gate may only raise it
 
     def scope(self, scope_id: str) -> Scope | None:
         for s in self.scopes:
@@ -65,7 +67,7 @@ class Request:
         return None
 
     def to_json(self) -> dict[str, Any]:
-        return {
+        out = {
             "v": VERSION,
             "service": self.service,
             "action": self.action,
@@ -75,6 +77,9 @@ class Request:
             "match_keys": list(self.match_keys),
             "scopes": [s.to_json() for s in self.scopes],
         }
+        if self.risk is not None:
+            out["risk"] = self.risk
+        return out
 
 
 @dataclass(frozen=True)
@@ -210,6 +215,9 @@ def parse_request(obj: Any) -> Request:
         elif gk is not None:
             gk = _str(rs, "grant_key", 1, MAX_KEY, where)
         scopes.append(Scope(sid, label, ttl, gk))
+    risk = obj.get("risk")
+    if risk is not None and risk not in RISK_LEVELS:
+        raise ProtocolError("invalid_request", f"risk must be one of {', '.join(RISK_LEVELS)}")
     return Request(
         service=service,
         action=action,
@@ -219,6 +227,7 @@ def parse_request(obj: Any) -> Request:
         preview_text=text,
         match_keys=tuple(keys),
         scopes=tuple(scopes),
+        risk=risk,
     )
 
 

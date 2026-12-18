@@ -18,7 +18,7 @@ from conftest import demo_request
 async def gate(tmp_path, unused_tcp_port):
     alerts = []
     g = Gate(port=unused_tcp_port, socket_path=tmp_path / "run" / "gate.sock",
-             state_dir=tmp_path / "state", alert=lambda p, url: alerts.append((p, url)))
+             state_dir=tmp_path / "state", config_dir=tmp_path / "cfg", alert=lambda p, url: alerts.append((p, url)))
     g.alerts = alerts
     await g.start()
     yield g
@@ -127,6 +127,6 @@ async def test_alert_only_without_capable_viewer(gate):
 
 async def test_second_gate_refuses_live_socket(gate, unused_tcp_port_factory):
     other = Gate(port=unused_tcp_port_factory(), socket_path=gate.socket_path,
-                 state_dir=gate.state_dir)
+                 state_dir=gate.state_dir, config_dir=gate.state_dir)
     with pytest.raises(RuntimeError):
         await other.start()

@@ -78,6 +78,7 @@ than `timeout_s` before giving up on the socket.
 | `scopes[].label` | string | 1 to 128 characters, the button text |
 | `scopes[].ttl_s` | int | 0 (once, no grant stored) to 86400 |
 | `scopes[].grant_key` | string | required when `ttl_s > 0`, 1 to 256 characters |
+| `risk` | string | optional, `low`, `medium` or `high`: a hint that can only raise the level (see Risk) |
 
 All text is untrusted: the page shows it as plain text and never interprets it as HTML.
 
@@ -86,6 +87,25 @@ grant of the same service whose key is in `match_keys`. If one exists the reques
 once, without prompting, and the reply says `"via": "grant"`. Keys are opaque to the gate: their
 meaning is the client's business. Use a different key namespace for each kind of data (for
 example `notmuch:msg:` and `notmuch:att:`) so a grant for one kind never matches another.
+
+## Risk
+
+The gate gives every request a risk level, `low`, `medium` or `high`, and the page colours the
+request by it. The level comes from the user's file `$XDG_CONFIG_HOME/approval-gate/risk.toml`
+(default `~/.config/approval-gate/risk.toml`), read again when it changes:
+
+```toml
+default = "medium"                 # used when no rule matches; "medium" if absent
+[services.demo]
+risk = "low"                       # every action of the service
+actions.export = "high"            # an action rule beats the service level
+[services."calendar.work"]         # quote a name that contains a dot
+risk = "high"
+```
+
+A missing or invalid file makes every request `medium`, with a warning in the daemon log. A
+request's `risk` field raises the configured level and never lowers it: the client is the party
+asking, so it cannot talk the user into less caution. Gates that predate this field ignore it.
 
 ## Reply
 
@@ -122,10 +142,16 @@ Every `/api/` call must carry:
 
 | Endpoint | Purpose |
 |---|---|
-| `GET /api/events` | `text/event-stream`: `state` events with the full list of pending requests and grants |
+| `GET /api/events` | `text/event-stream`: `state` events with the full list of pending requests and grants, and a `ledger` event at connection and whenever the ledger changes |
+| `GET /api/ledger?limit=N` | the newest ledger entries (at most 200), `{"version": n, "entries": [...]}` |
 | `POST /api/viewer` | `{"viewer": id, "visible": bool, "notify": "granted"\|"default"\|"denied"}` |
 | `POST /api/decide` | `{"request": id, "decision": "approve"\|"deny", "scope": scope_id}` |
 | `POST /api/revoke` | `{"service": s, "key": k}` |
+
+In `state`, each pending request carries `risk`, the gate's effective level (which replaces the
+client's hint), and each grant carries the `risk` of the request that created it. The ledger is
+the tail of the audit log, newest first: `decision` and `revoke` records as written there, a
+decision whose grant was stored after the client's ack carrying `"grant_stored": true`.
 
 These checks stop a web page in the browser from forging decisions. They do not stop a local
 process that has read the token, which is why the token file is mode 0600 and why agent harnesses
@@ -140,5 +166,7 @@ service, action and reason (never the preview), and `xdg-open` on the page URL, 
 ## Audit
 
 Each decision is appended as one JSON line to `~/.local/state/approval-gate/decisions.jsonl`:
-time, service, action, resource, reason, decision, via, scope, grant key. Preview text is never
-written.
+`event: "decision"`, id, time, service, action, resource, reason, risk, decision (`approved`,
+`denied`, `timed_out` or `cancelled` when the client left), via, scope, grant key. A grant stored
+after the client's ack adds `event: "grant_stored"` with the decision's id; a revocation adds
+`event: "revoke"`. Preview text is never written.

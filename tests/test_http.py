@@ -14,7 +14,8 @@ from conftest import demo_request
 
 @pytest.fixture
 async def env(tmp_path):
-    gate = Gate(port=0, socket_path=tmp_path / "s" / "gate.sock", state_dir=tmp_path / "st")
+    gate = Gate(port=0, socket_path=tmp_path / "s" / "gate.sock", state_dir=tmp_path / "st",
+                config_dir=tmp_path / "cfg")
     server = TestServer(gate.make_app(), host="127.0.0.1")
     client = TestClient(server)
     await client.start_server()
@@ -156,6 +157,8 @@ async def test_event_stream_and_viewer_capability(env):
                 name = line[7:]
             elif line.startswith("data: "):
                 data = json.loads(line[6:])
+            elif line == "" and name == "ledger":
+                name = data = None
             elif line == "" and name:
                 return name, data
 
@@ -197,3 +200,38 @@ async def test_script_is_served(env):
     r = await client.get("/app.js", headers=hdrs(gate))
     assert r.status == 200
     assert "X-Gate-Token" in await r.text()
+
+
+async def test_ledger_with_good_headers(env):
+    gate, client = env
+    task, pid = await pending_request(gate)
+    gate.store.decide(pid, False)
+    await task
+    r = await client.get("/api/ledger?limit=5", headers=hdrs(gate))
+    assert r.status == 200
+    body = await r.json()
+    assert body["version"] == gate.store.ledger_version
+    assert [e["decision"] for e in body["entries"]] == ["denied"]
+    assert "SENTINEL-PREVIEW" not in await r.text()
+    r = await client.get("/api/ledger?limit=x", headers=hdrs(gate))
+    assert r.status == 400
+
+
+async def test_ledger_needs_token_and_local_host(env):
+    gate, client = env
+    r = await client.get("/api/ledger", headers=hdrs(gate, **{TOKEN_HEADER: None}))
+    assert r.status == 403
+    r = await client.get("/api/ledger", headers=hdrs(gate, Host="evil.example"))
+    assert r.status == 403
+
+
+async def test_pending_carries_the_configured_risk(env, tmp_path):
+    gate, client = env
+    (tmp_path / "cfg").mkdir()
+    (tmp_path / "cfg" / "risk.toml").write_text('[services.demo]\nrisk = "high"\n')
+    task, pid = await pending_request(gate, risk="low")
+    r = await client.get("/api/state", headers=hdrs(gate))
+    (p,) = (await r.json())["pending"]
+    assert p["risk"] == "high"
+    gate.store.decide(pid, False)
+    await task

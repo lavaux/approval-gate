@@ -23,7 +23,8 @@ from aiohttp import web
 from . import paths
 from .audit import Audit
 from .protocol import ProtocolError, error, parse_request, parse_timeout, VERSION
-from .store import Pending, Store
+from .risk import RiskPolicy
+from .store import LEDGER_SIZE, Pending, Store
 
 log = logging.getLogger("approval_gate")
 
@@ -51,6 +52,7 @@ class Gate:
         port: int = paths.DEFAULT_PORT,
         socket_path: Path | None = None,
         state_dir: Path | None = None,
+        config_dir: Path | None = None,
         audit: bool = True,
         clock: Callable[[], float] = time.time,
         alert: Callable[[Pending, str], None] | None = None,
@@ -61,11 +63,13 @@ class Gate:
         self.token = secrets.token_urlsafe(32)
         self.viewers: dict[str, Viewer] = {}
         self.alert = alert
+        self.risk = RiskPolicy((config_dir or paths.config_dir()) / "risk.toml")
         self.store = Store(
             audit=Audit(self.state_dir / "decisions.jsonl" if audit else None),
             clock=clock,
             viewer_count=self.viewer_count,
             on_new_request=self._on_new_request,
+            risk=lambda req: self.risk.level(req.service, req.action, req.risk),
         )
         self._unix_server: asyncio.AbstractServer | None = None
         self._runner: web.AppRunner | None = None
@@ -209,6 +213,7 @@ class Gate:
         app.router.add_get("/app.js", self._script)
         app.router.add_get("/api/events", self._events)
         app.router.add_get("/api/state", self._state)
+        app.router.add_get("/api/ledger", self._ledger)
         app.router.add_post("/api/viewer", self._viewer)
         app.router.add_post("/api/decide", self._decide)
         app.router.add_post("/api/revoke", self._revoke)
@@ -264,6 +269,14 @@ class Gate:
     async def _state(self, request: web.Request) -> web.Response:
         return web.json_response(self.store.snapshot())
 
+    async def _ledger(self, request: web.Request) -> web.Response:
+        try:
+            limit = max(1, min(int(request.query.get("limit", LEDGER_SIZE)), LEDGER_SIZE))
+        except ValueError:
+            return _json_error(400, "limit must be an integer")
+        return web.json_response({"version": self.store.ledger_version,
+                                  "entries": self.store.ledger(limit)})
+
     async def _events(self, request: web.Request) -> web.StreamResponse:
         viewer = Viewer(secrets.token_hex(8))
         self.viewers[viewer.id] = viewer
@@ -272,8 +285,13 @@ class Gate:
         await resp.prepare(request)
         try:
             await _sse(resp, "hello", {"viewer": viewer.id})
+            sent_ledger = None
             while True:
                 await _sse(resp, "state", self.store.snapshot())
+                if sent_ledger != self.store.ledger_version:
+                    sent_ledger = self.store.ledger_version
+                    await _sse(resp, "ledger", {"version": sent_ledger,
+                                                "entries": self.store.ledger()})
                 with contextlib.suppress(TimeoutError):
                     await asyncio.wait_for(q.get(), KEEPALIVE_S)
         except (ConnectionError, asyncio.CancelledError):

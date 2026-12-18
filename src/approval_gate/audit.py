@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import time
+from collections import deque
 from pathlib import Path
 
 
@@ -23,3 +24,21 @@ class Audit:
             os.write(fd, (line + "\n").encode("utf-8"))
         finally:
             os.close(fd)
+
+    def tail(self, n: int) -> list[dict]:
+        """The last `n` records that parse as JSON objects, oldest first. Bad lines are skipped."""
+        if self.path is None or n <= 0:
+            return []
+        out: deque[dict] = deque(maxlen=n)
+        try:
+            with open(self.path, "rb") as f:
+                for raw in f:
+                    try:
+                        rec = json.loads(raw)
+                    except ValueError:
+                        continue
+                    if isinstance(rec, dict):
+                        out.append(rec)
+        except OSError:
+            return []
+        return list(out)
