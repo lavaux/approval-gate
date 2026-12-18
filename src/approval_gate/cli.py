@@ -1,4 +1,4 @@
-"""approval-gate command line: serve, open, status."""
+"""approval-gate command line: serve, open, status, request."""
 
 from __future__ import annotations
 
@@ -77,6 +77,81 @@ def _status(args) -> int:
     return 0
 
 
+# Exit codes of `request`.
+EXIT_APPROVED, EXIT_DENIED, EXIT_ERROR, EXIT_TIMED_OUT = 0, 1, 2, 3
+
+
+def _truncate_utf8(text: str, limit: int) -> str:
+    data = text.encode("utf-8")
+    if len(data) <= limit:
+        return text
+    return data[:limit].decode("utf-8", "ignore")
+
+
+def build_request(args) -> dict:
+    """The protocol request for `approval-gate request`. Raise ProtocolError if it is invalid."""
+    from .protocol import MAX_PREVIEW_BYTES, VERSION, ProtocolError, parse_request
+
+    if args.grant_for and not args.key:
+        raise ProtocolError("invalid_request", "--grant-for needs --key")
+    if args.preview_file is not None:
+        if args.preview_file == "-":
+            text = sys.stdin.read()
+        else:
+            try:
+                with open(args.preview_file, encoding="utf-8", errors="replace") as f:
+                    text = f.read(4 * MAX_PREVIEW_BYTES)
+            except OSError as exc:
+                raise ProtocolError("invalid_request", f"cannot read preview file: {exc}") from None
+    else:
+        text = args.preview or ""
+    scopes = [{"id": "once", "label": "Approve once", "ttl_s": 0}]
+    if args.grant_for:
+        scopes.append({"id": "grant", "label": f"Approve for {args.grant_for} s",
+                       "ttl_s": args.grant_for, "grant_key": args.key})
+    req = {
+        "v": VERSION,
+        "service": args.service,
+        "action": args.kind,
+        "resource": args.resource if args.resource is not None else args.kind,
+        "reason": args.message,
+        "preview": {"title": args.title or "", "text": _truncate_utf8(text, MAX_PREVIEW_BYTES)},
+        "match_keys": [args.key] if args.key else [],
+        "scopes": scopes,
+    }
+    if args.risk:
+        req["risk"] = args.risk
+    parse_request(req)
+    return req
+
+
+def _print_json(obj: dict) -> None:
+    print(json.dumps(obj, ensure_ascii=False), flush=True)
+
+
+def _request(args) -> int:
+    from .client import GateUnavailable, request
+    from .protocol import MAX_TIMEOUT, ProtocolError
+
+    def fail(code: str, message: str) -> int:
+        _print_json({"error": {"code": code, "message": message}})
+        return EXIT_ERROR
+
+    try:
+        req = build_request(args)
+    except ProtocolError as exc:
+        return fail(exc.code, str(exc))
+    timeout = max(1, min(args.timeout, MAX_TIMEOUT))
+    try:
+        reply = asyncio.run(request(req, timeout=timeout))
+    except GateUnavailable as exc:
+        return fail("gate_unavailable", str(exc))
+    except ProtocolError as exc:
+        return fail(exc.code, str(exc))
+    _print_json(reply.to_json())
+    return {"approved": EXIT_APPROVED, "denied": EXIT_DENIED}.get(reply.decision, EXIT_TIMED_OUT)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="approval-gate", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -87,6 +162,26 @@ def main(argv: list[str] | None = None) -> int:
     s.set_defaults(func=_serve)
     sub.add_parser("open", help="open the approval page in the browser").set_defaults(func=_open)
     sub.add_parser("status", help="check that the daemon answers").set_defaults(func=_status)
+    r = sub.add_parser(
+        "request", help="ask the user for approval and print the reply as JSON",
+        description="Submit a request, wait for the user's decision and print the gate's reply "
+                    "as one JSON line. Exit 0 approved, 1 denied, 3 timed out, 2 error.")
+    r.add_argument("kind", help="what is asked, the request's action (e.g. read, delete)")
+    r.add_argument("message", help="why it is asked, shown to the user")
+    r.add_argument("--service", default="cli", help="service name (default: cli)")
+    r.add_argument("--resource", help="what it applies to, shown to the user (default: KIND)")
+    r.add_argument("--title", help="preview title")
+    pv = r.add_mutually_exclusive_group()
+    pv.add_argument("--preview", help="preview text shown to the user")
+    pv.add_argument("--preview-file", metavar="PATH",
+                    help="read the preview text from PATH, or stdin for -")
+    r.add_argument("--timeout", type=int, default=120, help="seconds to wait (1 to 3600)")
+    r.add_argument("--risk", choices=("low", "medium", "high"),
+                   help="raise the risk level the gate gives the request")
+    r.add_argument("--key", help="grant key: a live grant with this key approves at once")
+    r.add_argument("--grant-for", type=int, metavar="SECONDS",
+                   help="also offer a grant for KEY lasting SECONDS (needs --key)")
+    r.set_defaults(func=_request)
     args = ap.parse_args(argv)
     return args.func(args)
 
