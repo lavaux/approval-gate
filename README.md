@@ -1,3 +1,3 @@
 # approval-gate
 
-Local approval gate for agent tools. See PROTOCOL.md.
+Local approval gate for agent tools. The contract is in [PROTOCOL.md](PROTOCOL.md).
