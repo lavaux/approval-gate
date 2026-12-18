@@ -20,6 +20,7 @@
     --on-ink: oklch(99% 0 0);
     --r-ink-l: 44%; --r-ink-c: 0.13; --r-tint-l: 96.5%; --r-tint-c: 0.032;
     --r-line-l: 80%; --r-line-c: 0.085; --r-solid-l: 52%; --r-solid-c: 0.15;
+    --dl-dir: -1; /* service lightness steps darken the solid in light, so white text keeps contrast */
     --radius: 10px;
     --font: system-ui, -apple-system, "Segoe UI", Cantarell, Ubuntu, "Noto Sans", sans-serif;
     --mono: ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", Menlo, monospace;
@@ -37,13 +38,14 @@
       --on-ink: oklch(18% 0.01 260);
       --r-ink-l: 82%; --r-ink-c: 0.12; --r-tint-l: 25.5%; --r-tint-c: 0.045;
       --r-line-l: 44%; --r-line-c: 0.08; --r-solid-l: 70%; --r-solid-c: 0.14;
+      --dl-dir: 1;
     }
   }
   /* Every risk-coloured element sets --h (a hue inside its risk band) and derives the rest. */
   .tone { --r-ink: oklch(var(--r-ink-l) var(--r-ink-c) var(--h));
           --r-tint: oklch(var(--r-tint-l) var(--r-tint-c) var(--h));
           --r-line: oklch(var(--r-line-l) var(--r-line-c) var(--h));
-          --r-solid: oklch(calc(var(--r-solid-l) + var(--dl, 0%)) var(--r-solid-c) var(--h)); }
+          --r-solid: oklch(calc(var(--r-solid-l) + var(--dl, 0%) * var(--dl-dir)) var(--r-solid-c) var(--h)); }
 
   * { box-sizing: border-box; }
   html { background: var(--bg); color: var(--ink); accent-color: var(--focus); }

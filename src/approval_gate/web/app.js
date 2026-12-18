@@ -74,17 +74,12 @@ function riskOf(level) {
 // across the band and one of three lightness steps, so two services of the same risk rarely
 // share a colour, and a service keeps its colour from one visit to the next. The colour is a
 // hint only: the name is always printed next to it.
-function serviceTone(service, level) {
+function tone(service, level) {
   let x = 2166136261;
   for (const ch of service) x = Math.imul(x ^ ch.codePointAt(0), 16777619);
   x >>>= 0;
   const r = riskOf(level);
-  return { hue: r.hue + r.spread * ((x % 4) * 2 / 3 - 1), dl: [-7, 0, 7][(x >>> 2) % 3] };
-}
-
-function tone(service, level) {
-  const t = serviceTone(service, level);
-  return { hue: t.hue, dl: t.dl };
+  return { hue: r.hue + r.spread * ((x % 4) * 2 / 3 - 1), dl: [0, 6, 12][(x >>> 2) % 3] };
 }
 
 function chip(service, level, small) {
