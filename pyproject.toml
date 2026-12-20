@@ -3,6 +3,8 @@ name = "approval-gate"
 version = "0.1.0"
 description = "Local, service-agnostic approval gate: services ask, the user approves in a browser page"
 readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
 authors = [
     { name = "Guilhem Lavaux", email = "guilhem.lavaux@iap.fr" }
 ]
