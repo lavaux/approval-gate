@@ -4,7 +4,7 @@
 #
 # Managed by releaser — do not edit in place. Local changes are detected on
 # `releaser upgrade`, which will show a diff and ask before replacing this file.
-# releaser-template-version: 1.1.0
+# releaser-template-version: 1.1.0-pre.9
 set -euo pipefail
 
 # ── colours ──────────────────────────────────────────────────────────────────

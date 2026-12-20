@@ -39,7 +39,8 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          # semantic-release 26 and its plugins require Node 26.13 or later.
+          node-version: '26'
           # No cache: npm here — we cache node_modules directly below,
           # which is faster (npm ci is skipped entirely on a hit).
 

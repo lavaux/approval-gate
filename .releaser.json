@@ -1,6 +1,6 @@
 {
   "_comment": "Managed by releaser. Commit this file. Run `releaser upgrade` to refresh the release tooling.",
-  "releaser_version": "1.1.0",
+  "releaser_version": "1.1.0-pre.9",
   "forge": "github",
   "forge_url": "https://git.aquila-consortium.org",
   "secret_name": "GITHUB_TOKEN",
@@ -9,17 +9,17 @@
   "version_hook": true,
   "managed": {
     ".releaserc.json": {
-      "sha256": "b3d22d2884cfa461d8f218e140e7bc6d35bed02e0d62850e2efcbdb6146dc84a",
-      "plugins_sha256": "dac98b870ef55d65d02dc3e4e94d2707a98e8a8db642124736244c09ea78f9aa"
+      "sha256": "b776b902dbaad70c50e260a9416cde0b5cc43aa3807fd15a8d7da3978573599e",
+      "plugins_sha256": "1ab8e99e00f10afbb9bf8d2fc7ae16d6741df1bbb3f305a4c4ef2e9f0d013d09"
     },
     ".github/workflows/release.yml": {
-      "sha256": "e9be8058b8ab1146ba5887360dec5ae181ced277505fdfcdd10c728b035ade69"
+      "sha256": "ed083e251778f223656cf277518bf89ba1022c6ede3cdff68ab644d5680c4379"
     },
     "build_tools/commit-analyzer.mjs": {
       "sha256": "eed696fa9e50cd2a5869b6f6422584c6fd4c2afc5cfb4247e9ae491c0e7eb0d8"
     },
     "build_tools/release.sh": {
-      "sha256": "e82f3d0440e39f334ed098015942a814ad655e999ea9a059f66a3d5220c50dc1"
+      "sha256": "3e29c6a140d31d0fa6212bf068dc2d485eedb307311f9e96566856b023966424"
     }
   },
   "project_owned": [
